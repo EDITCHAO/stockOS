@@ -1,0 +1,49 @@
+{
+  "app_name": "StockOS",
+  "package_name": "com.stockos.app",
+  "version_name": "1.0.0",
+  "version_code": 1,
+  "app_url": "https://votre-domaine.com",
+  "fallback_url": "http://192.168.1.66:8000",
+  "theme_color": "#2563eb",
+  "background_color": "#ffffff",
+  "orientation": "portrait",
+  "display_mode": "standalone",
+  "auto_update": true,
+  "update_check_interval": 3600000,
+  "offline_enabled": true,
+  "cache_strategy": "network_first",
+  "permissions": [
+    "android.permission.INTERNET",
+    "android.permission.ACCESS_NETWORK_STATE"
+  ],
+  "features": {
+    "push_notifications": false,
+    "geolocation": false,
+    "camera": false,
+    "file_upload": false
+  },
+  "splash_screen": {
+    "enabled": true,
+    "background_color": "#2563eb",
+    "icon": "icon-512x512.png",
+    "duration": 2000
+  },
+  "navigation": {
+    "show_url_bar": false,
+    "allow_external_links": true,
+    "open_external_in_browser": true
+  },
+  "cache": {
+    "enabled": true,
+    "max_size_mb": 50,
+    "clear_on_update": false
+  },
+  "update_notification": {
+    "enabled": true,
+    "title": "Nouvelle version disponible",
+    "message": "Une mise à jour de StockOS est disponible. Voulez-vous mettre à jour maintenant ?",
+    "button_update": "Mettre à jour",
+    "button_later": "Plus tard"
+  }
+}

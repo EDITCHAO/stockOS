@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test PWA - StockOS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body class="bg-gray-50 p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+        <div class="bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h1 class="text-3xl font-bold text-blue-600 mb-2 flex items-center">
+                <i class="fas fa-flask mr-3"></i>
+                Test PWA - StockOS
+            </h1>
+            <p class="text-gray-600">Vérification des fonctionnalités Progressive Web App</p>
+        </div>
+
+        <div class="bg-blue-50 border-l-4 border-blue-600 p-4 mb-6 rounded">
+            <div class="flex items-start">
+                <i class="fas fa-info-circle text-blue-600 mt-1 mr-3"></i>
+                <div>
+                    <p class="font-semibold text-blue-900">Information</p>
+                    <p class="text-sm text-blue-800">Cette page teste automatiquement toutes les fonctionnalités PWA de votre application.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="results" class="space-y-4 mb-6">
+            <!-- Les résultats seront affichés ici -->
+        </div>
+
+        <div class="bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-semibold mb-4 flex items-center">
+                <i class="fas fa-tools text-gray-700 mr-2"></i>
+                Actions
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                <button onclick="runTests()" class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-sync-alt"></i>
+                    Relancer les tests
+                </button>
+                <button onclick="clearCache()" class="bg-yellow-600 text-white px-6 py-3 rounded-lg hover:bg-yellow-700 font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-trash"></i>
+                    Vider le cache
+                </button>
+                <button onclick="unregisterSW()" class="bg-red-600 text-white px-6 py-3 rounded-lg hover:bg-red-700 font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-times-circle"></i>
+                    Désinstaller SW
+                </button>
+                <button onclick="window.location.href='/'" class="bg-gray-600 text-white px-6 py-3 rounded-lg hover:bg-gray-700 font-semibold flex items-center justify-center gap-2">
+                    <i class="fas fa-home"></i>
+                    Retour à l'app
+                </button>
+            </div>
+        </div>
+
+        <div class="mt-6 bg-white rounded-lg shadow-lg p-6">
+            <h2 class="text-xl font-semibold mb-4 flex items-center">
+                <i class="fas fa-chart-bar text-green-600 mr-2"></i>
+                Statistiques
+            </h2>
+            <div id="stats" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Les stats seront affichées ici -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = { success: 0, warning: 0, error: 0 };
+
+        function addResult(title, status, message, details = '') {
+            const results = document.getElementById('results');
+            const item = document.createElement('div');
+            
+            const colors = {
+                success: 'bg-green-50 border-green-500 text-green-900',
+                error: 'bg-red-50 border-red-500 text-red-900',
+                warning: 'bg-yellow-50 border-yellow-500 text-yellow-900'
+            };
+            
+            const icons = {
+                success: 'fa-check-circle text-green-600',
+                error: 'fa-times-circle text-red-600',
+                warning: 'fa-exclamation-triangle text-yellow-600'
+            };
+            
+            testResults[status]++;
+            
+            item.className = `${colors[status]} border-l-4 p-4 rounded-lg`;
+            item.innerHTML = `
+                <div class="flex items-start">
+                    <i class="fas ${icons[status]} text-2xl mr-3 mt-1"></i>
+                    <div class="flex-1">
+                        <p class="font-bold text-lg">${title}</p>
+                        <p class="text-sm mt-1">${message}</p>
+                        ${details ? `<p class="text-xs mt-2 opacity-75">${details}</p>` : ''}
+                    </div>
+                </div>
+            `;
+            results.appendChild(item);
+        }
+
+        function updateStats() {
+            const stats = document.getElementById('stats');
+            const total = testResults.success + testResults.warning + testResults.error;
+            
+            stats.innerHTML = `
+                <div class="text-center p-4 bg-gray-50 rounded-lg">
+                    <p class="text-3xl font-bold text-gray-900">${total}</p>
+                    <p class="text-sm text-gray-600">Tests Total</p>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                    <p class="text-3xl font-bold text-green-600">${testResults.success}</p>
+                    <p class="text-sm text-green-700">Réussis</p>
+                </div>
+                <div class="text-center p-4 bg-yellow-50 rounded-lg">
+                    <p class="text-3xl font-bold text-yellow-600">${testResults.warning}</p>
+                    <p class="text-sm text-yellow-700">Avertissements</p>
+                </div>
+                <div class="text-center p-4 bg-red-50 rounded-lg">
+                    <p class="text-3xl font-bold text-red-600">${testResults.error}</p>
+                    <p class="text-sm text-red-700">Erreurs</p>
+                </div>
+            `;
+        }
+
+        async function runTests() {
+            document.getElementById('results').innerHTML = '';
+            testResults = { success: 0, warning: 0, error: 0 };
+            
+            // Test 1: Service Worker
+            if ('serviceWorker' in navigator) {
+                try {
+                    const registration = await navigator.serviceWorker.getRegistration();
+                    if (registration) {
+                        const state = registration.active ? 'actif' : registration.installing ? 'installation' : 'en attente';
+                        addResult(
+                            'Service Worker',
+                            'success',
+                            `Enregistré et ${state}`,
+                            `Scope: ${registration.scope}`
+                        );
+                    } else {
+                        addResult(
+                            'Service Worker',
+                            'warning',
+                            'Non enregistré. Rechargez la page pour l\'activer.',
+                            'Le Service Worker sera enregistré automatiquement'
+                        );
+                    }
+                } catch (error) {
+                    addResult('Service Worker', 'error', 'Erreur lors de la vérification', error.message);
+                }
+            } else {
+                addResult('Service Worker', 'error', 'Non supporté par ce navigateur', 'Utilisez un navigateur moderne (Chrome, Firefox, Safari)');
+            }
+
+            // Test 2: Manifest
+            try {
+                const response = await fetch('/manifest.json');
+                if (response.ok) {
+                    const manifest = await response.json();
+                    addResult(
+                        'Manifest PWA',
+                        'success',
+                        `Fichier trouvé: ${manifest.name}`,
+                        `${manifest.icons.length} icônes configurées`
+                    );
+                } else {
+                    addResult('Manifest PWA', 'error', 'Fichier manifest.json non trouvé', 'Vérifiez que le fichier existe dans public/');
+                }
+            } catch (error) {
+                addResult('Manifest PWA', 'error', 'Erreur de chargement du manifest', error.message);
+            }
+
+            // Test 3: Cache Storage
+            if ('caches' in window) {
+                try {
+                    const cacheNames = await caches.keys();
+                    if (cacheNames.length > 0) {
+                        let totalSize = 0;
+                        for (const cacheName of cacheNames) {
+                            const cache = await caches.open(cacheName);
+                            const keys = await cache.keys();
+                            totalSize += keys.length;
+                        }
+                        addResult(
+                            'Cache Storage',
+                            'success',
+                            `${cacheNames.length} cache(s) actif(s)`,
+                            `${totalSize} fichiers en cache: ${cacheNames.join(', ')}`
+                        );
+                    } else {
+                        addResult(
+                            'Cache Storage',
+                            'warning',
+                            'Aucun cache trouvé',
+                            'Naviguez dans l\'application pour créer le cache automatiquement'
+                        );
+                    }
+                } catch (error) {
+                    addResult('Cache Storage', 'error', 'Erreur d\'accès au cache', error.message);
+                }
+            } else {
+                addResult('Cache Storage', 'error', 'Cache Storage non supporté', 'Fonctionnalité non disponible dans ce navigateur');
+            }
+
+            // Test 4: HTTPS
+            if (location.protocol === 'https:') {
+                addResult('HTTPS', 'success', 'Connexion sécurisée active', 'Certificat SSL valide');
+            } else {
+                addResult(
+                    'HTTPS',
+                    'warning',
+                    'HTTP détecté (développement)',
+                    'HTTPS est requis pour PWA en production. Utilisez Let\'s Encrypt pour un certificat gratuit.'
+                );
+            }
+
+            // Test 5: Installation
+            if (window.matchMedia('(display-mode: standalone)').matches) {
+                addResult('Mode Installation', 'success', 'Application installée', 'Lancée en mode standalone (plein écran)');
+            } else {
+                addResult('Mode Installation', 'warning', 'Application non installée', 'Utilisez le bouton "Installer" ou le menu du navigateur');
+            }
+
+            // Test 6: Icônes
+            try {
+                const iconSizes = [192, 512];
+                let foundIcons = 0;
+                for (const size of iconSizes) {
+                    try {
+                        const response = await fetch(`/icons/icon-${size}x${size}.png`);
+                        if (response.ok) foundIcons++;
+                    } catch (e) {}
+                }
+                
+                if (foundIcons === iconSizes.length) {
+                    addResult('Icônes PWA', 'success', 'Toutes les icônes sont présentes', 'Icônes PNG trouvées dans public/icons/');
+                } else if (foundIcons > 0) {
+                    addResult('Icônes PWA', 'warning', 'Certaines icônes manquent', `${foundIcons}/${iconSizes.length} icônes trouvées. Générez-les avec /generate-icons.html`);
+                } else {
+                    addResult('Icônes PWA', 'warning', 'Icônes manquantes', 'Générez les icônes PNG avec /generate-icons.html');
+                }
+            } catch (error) {
+                addResult('Icônes PWA', 'warning', 'Vérification impossible', 'Assurez-vous que les icônes sont dans public/icons/');
+            }
+
+            // Test 7: Mode Hors Ligne
+            try {
+                const isOnline = navigator.onLine;
+                if (isOnline) {
+                    addResult('Connectivité', 'success', 'En ligne', 'Connexion Internet active');
+                } else {
+                    addResult('Connectivité', 'warning', 'Hors ligne', 'Mode hors ligne actif - Le cache sera utilisé');
+                }
+            } catch (error) {
+                addResult('Connectivité', 'error', 'Impossible de vérifier', error.message);
+            }
+
+            // Test 8: Notifications (optionnel)
+            if ('Notification' in window) {
+                const permission = Notification.permission;
+                if (permission === 'granted') {
+                    addResult('Notifications', 'success', 'Autorisées', 'Les notifications push sont activées');
+                } else if (permission === 'denied') {
+                    addResult('Notifications', 'warning', 'Refusées', 'L\'utilisateur a refusé les notifications');
+                } else {
+                    addResult('Notifications', 'warning', 'Non configurées', 'Les notifications n\'ont pas été demandées');
+                }
+            } else {
+                addResult('Notifications', 'warning', 'Non supportées', 'Ce navigateur ne supporte pas les notifications');
+            }
+
+            updateStats();
+        }
+
+        async function clearCache() {
+            if (confirm('Êtes-vous sûr de vouloir vider le cache ?')) {
+                if ('caches' in window) {
+                    const cacheNames = await caches.keys();
+                    await Promise.all(cacheNames.map(name => caches.delete(name)));
+                    alert('✅ Cache vidé avec succès !');
+                    runTests();
+                }
+            }
+        }
+
+        async function unregisterSW() {
+            if (confirm('Êtes-vous sûr de vouloir désinstaller le Service Worker ?')) {
+                if ('serviceWorker' in navigator) {
+                    const registrations = await navigator.serviceWorker.getRegistrations();
+                    await Promise.all(registrations.map(reg => reg.unregister()));
+                    alert('✅ Service Worker désinstallé ! Rechargez la page.');
+                    runTests();
+                }
+            }
+        }
+
+        // Lancer les tests au chargement
+        window.addEventListener('load', runTests);
+    </script>
+</body>
+</html>

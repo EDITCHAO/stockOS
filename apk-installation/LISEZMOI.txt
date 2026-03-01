@@ -1,0 +1,169 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                                                                      ║
+║                    📦 PACKAGE D'INSTALLATION STOCKOS                 ║
+║                                                                      ║
+║              Installation sur TOUS les appareils                     ║
+║              Mises à jour AUTOMATIQUES incluses                      ║
+║                                                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+🎯 CONTENU DU PACKAGE
+═══════════════════════════════════════════════════════════════════════
+
+📁 android/          → Installation Android (APK)
+📁 windows/          → Installation Windows (EXE)
+📁 ios/              → Installation iOS (PWA via Safari)
+📁 web/              → Accès web universel (tous appareils)
+
+📄 README.md         → Vue d'ensemble
+📄 GUIDE-COMPLET.md  → Guide détaillé complet
+📄 LISEZMOI.txt      → Ce fichier
+
+
+🚀 INSTALLATION RAPIDE
+═══════════════════════════════════════════════════════════════════════
+
+📱 ANDROID:
+   1. Ouvrez le dossier "android/"
+   2. Transférez "StockOS.apk" sur votre téléphone
+   3. Installez l'APK
+   4. ✅ Terminé ! Mises à jour automatiques activées
+
+💻 WINDOWS:
+   1. Ouvrez le dossier "windows/"
+   2. Double-cliquez sur "installer-stockos.exe"
+   3. Suivez l'assistant
+   4. ✅ Terminé ! Mises à jour automatiques activées
+
+🍎 iOS (iPhone/iPad):
+   1. Ouvrez le dossier "ios/"
+   2. Lisez "README.md"
+   3. Ouvrez Safari et allez sur l'URL
+   4. Ajoutez à l'écran d'accueil
+   5. ✅ Terminé ! Mises à jour automatiques activées
+
+🌐 WEB (Tous appareils):
+   1. Ouvrez le dossier "web/"
+   2. Scannez le QR code OU ouvrez l'URL
+   3. Installez sur l'écran d'accueil (optionnel)
+   4. ✅ Terminé ! Mises à jour automatiques activées
+
+
+🔄 MISES À JOUR AUTOMATIQUES
+═══════════════════════════════════════════════════════════════════════
+
+✅ Vérification automatique des mises à jour
+✅ Notification: "🎉 Nouvelle version disponible !"
+✅ Mise à jour en un clic
+✅ Aucune réinstallation nécessaire
+✅ Aucune perte de données
+✅ Fonctionne sur TOUTES les plateformes
+
+
+📊 COMPATIBILITÉ
+═══════════════════════════════════════════════════════════════════════
+
+✅ Android 5.0 et supérieur
+✅ iOS 11.3 et supérieur
+✅ Windows 10 et supérieur
+✅ macOS 10.13 et supérieur
+✅ Linux (toutes versions)
+✅ Chromebook
+✅ Tablettes (Android, iPad)
+
+
+📚 DOCUMENTATION
+═══════════════════════════════════════════════════════════════════════
+
+Chaque dossier contient:
+- README.md          → Guide d'installation détaillé
+- Instructions pas à pas
+- Dépannage
+- FAQ
+
+Guides de construction:
+- android/build-apk.md      → Comment générer l'APK
+- windows/build-windows.md  → Comment générer l'EXE
+
+
+🎯 ACCÈS RAPIDE
+═══════════════════════════════════════════════════════════════════════
+
+URL de l'application:
+→ https://votre-domaine.com
+
+Pour test local (même réseau WiFi):
+→ http://192.168.1.66:8000
+
+QR Code:
+→ Voir fichier "web/qr-code.png"
+
+
+🔒 SÉCURITÉ
+═══════════════════════════════════════════════════════════════════════
+
+✅ Connexion sécurisée (HTTPS)
+✅ Données chiffrées
+✅ Aucune collecte de données personnelles
+✅ Code source vérifié
+✅ Aucun malware
+
+
+💡 FONCTIONNALITÉS
+═══════════════════════════════════════════════════════════════════════
+
+✅ Mode hors ligne
+✅ Synchronisation automatique
+✅ Mises à jour automatiques
+✅ Multi-appareils
+✅ Cache intelligent
+✅ Notifications
+✅ Interface responsive
+✅ Thème clair/sombre
+
+
+🆘 SUPPORT
+═══════════════════════════════════════════════════════════════════════
+
+Email: support@stockos.com
+Documentation: Tous les fichiers README.md
+FAQ: Dans chaque dossier
+
+
+📝 NOTES IMPORTANTES
+═══════════════════════════════════════════════════════════════════════
+
+⚠️ ANDROID:
+   - Autorisez "Sources inconnues" pour installer l'APK
+   - Normal que Google Play Protect affiche un avertissement
+
+⚠️ WINDOWS:
+   - "Windows a protégé votre PC" est normal
+   - Cliquez "Informations complémentaires" → "Exécuter quand même"
+
+⚠️ iOS:
+   - Utilisez SAFARI (pas Chrome)
+   - iOS 11.3 minimum requis
+
+⚠️ WEB:
+   - Connexion internet requise pour la première visite
+   - Mode hors ligne activé après
+
+
+🎉 PROFITEZ DE STOCKOS !
+═══════════════════════════════════════════════════════════════════════
+
+✨ Installation simple
+✨ Mises à jour automatiques
+✨ Disponible partout
+✨ Fonctionne hors ligne
+✨ Synchronisation multi-appareils
+
+Merci d'utiliser StockOS !
+
+
+═══════════════════════════════════════════════════════════════════════
+Version: 1.0.0
+Date: 28 Février 2026
+© StockOS - Gestion de Stock
+═══════════════════════════════════════════════════════════════════════

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation StockOS - Tous Appareils</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 50px;
+        }
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .header p {
+            font-size: 20px;
+            opacity: 0.9;
+        }
+        .platforms {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        .platform-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        .platform-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .platform-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+        }
+        .platform-card h2 {
+            color: #2563eb;
+            margin-bottom: 15px;
+            font-size: 28px;
+        }
+        .platform-card p {
+            color: #666;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .platform-card .button {
+            background: #2563eb;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 10px;
+            text-decoration: none;
+            display: inline-block;
+            transition: background 0.3s;
+        }
+        .platform-card .button:hover {
+            background: #1d4ed8;
+        }
+        .features {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .features h2 {
+            color: #2563eb;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 32px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+        }
+        .feature-item {
+            text-align: center;
+        }
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        .feature-title {
+            color: #2563eb;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .feature-desc {
+            color: #666;
+            font-size: 14px;
+        }
+        .docs {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .docs h2 {
+            color: #2563eb;
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .docs-list {
+            list-style: none;
+        }
+        .docs-list li {
+            padding: 15px;
+            border-bottom: 1px solid #e5e7eb;
+        }
+        .docs-list li:last-child {
+            border-bottom: none;
+        }
+        .docs-list a {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .docs-list a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📦 Installation StockOS</h1>
+            <p>Choisissez votre plateforme et installez en quelques clics</p>
+        </div>
+
+        <div class="platforms">
+            <div class="platform-card" onclick="window.location.href='android/README.md'">
+                <div class="platform-icon">📱</div>
+                <h2>Android</h2>
+                <p>Installez l'application APK sur votre téléphone ou tablette Android</p>
+                <a href="android/README.md" class="button">Installer sur Android</a>
+            </div>
+
+            <div class="platform-card" onclick="window.location.href='windows/README.md'">
+                <div class="platform-icon">💻</div>
+                <h2>Windows</h2>
+                <p>Installez l'application sur votre PC Windows 10 ou supérieur</p>
+                <a href="windows/README.md" class="button">Installer sur Windows</a>
+            </div>
+
+            <div class="platform-card" onclick="window.location.href='ios/README.md'">
+                <div class="platform-icon">🍎</div>
+                <h2>iOS</h2>
+                <p>Installez la PWA sur votre iPhone ou iPad via Safari</p>
+                <a href="ios/README.md" class="button">Installer sur iOS</a>
+            </div>
+
+            <div class="platform-card" onclick="window.location.href='web/qr-code.html'">
+                <div class="platform-icon">🌐</div>
+                <h2>Web</h2>
+                <p>Accédez depuis n'importe quel appareil via le navigateur</p>
+                <a href="web/qr-code.html" class="button">Accès Web</a>
+            </div>
+        </div>
+
+        <div class="features">
+            <h2>✨ Fonctionnalités incluses</h2>
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🔄</div>
+                    <div class="feature-title">Mises à jour automatiques</div>
+                    <div class="feature-desc">Toujours la dernière version sans réinstaller</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📴</div>
+                    <div class="feature-title">Mode hors ligne</div>
+                    <div class="feature-desc">Fonctionne sans connexion internet</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Sécurisé</div>
+                    <div class="feature-desc">Données chiffrées et protégées</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <div class="feature-title">Rapide</div>
+                    <div class="feature-desc">Performance optimisée</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-title">Multi-appareils</div>
+                    <div class="feature-desc">Synchronisation automatique</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🎨</div>
+                    <div class="feature-title">Interface moderne</div>
+                    <div class="feature-desc">Design responsive et intuitif</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="docs">
+            <h2>📚 Documentation</h2>
+            <ul class="docs-list">
+                <li><a href="README.md">📄 Vue d'ensemble du package</a></li>
+                <li><a href="GUIDE-COMPLET.md">📖 Guide complet d'installation</a></li>
+                <li><a href="INDEX.md">📑 Index de navigation</a></li>
+                <li><a href="LISEZMOI.txt">📝 Fichier texte simple</a></li>
+                <li><a href="android/build-apk.md">🔨 Générer l'APK Android</a></li>
+                <li><a href="windows/build-windows.md">🔨 Générer l'EXE Windows</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
